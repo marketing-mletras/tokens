@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Deploy: Tokens Isolados vs Tokens Globais (Cascata)</title>
+    <style>
+        /* ==========================================
+           1. DESIGN TOKENS GLOBAIS
+           ========================================== */
+        :root {
+            --bg-canvas: #121214;
+            --font-main: system-ui, -apple-system, sans-serif;
+        }
+
+        /* Definição das variáveis globais injetadas em cascata */
+        [data-theme="theme-core"] { --primary: #4F46E5; --secondary: #1E1B4B; --font: sans-serif; --radius: 8px; }
+        [data-theme="theme-cantinela"] { --primary: #FF6B6B; --secondary: #FFBE0B; --font: cursive; --radius: 30px; }
+        [data-theme="theme-multiletras"] { --primary: #0284C7; --secondary: #0F172A; --font: monospace; --radius: 0px; }
+        [data-theme="theme-orbita"] { --primary: #FF6A00; --secondary: #9D4EDD; --font: sans-serif; --radius: 12px; }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: #fff;
+            font-family: var(--font-main);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Painel de Controle Superior */
+        .dashboard-controls {
+            background: #1e1e22;
+            padding: 20px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 1200px;
+            margin-bottom: 25px;
+            border: 1px solid #2e2e34;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .control-group { display: flex; align-items: center; gap: 10px; }
+        
+        select, button {
+            padding: 10px 16px;
+            font-size: 14px;
+            border-radius: 6px;
+            border: 1px solid #3e3e46;
+            background: #2a2a30;
+            color: #fff;
+            cursor: pointer;
+            outline: none;
+        }
+
+        button {
+            background: #10B981;
+            border: none;
+            font-weight: bold;
+        }
+        button:hover { background: #059669; }
+        button:disabled { background: #3e3e46; color: #888; cursor: not-allowed; }
+
+        /* Estrutura de Comparação Lado a Lado */
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .track-column {
+            background: #18181c;
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid #24242a;
+        }
+
+        .track-header {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #24242a;
+        }
+        .track-header h2 { font-size: 17px; }
+        .track-header p { font-size: 13px; color: #aa88ff; margin-top: 4px; }
+        .track-manual .track-header p { color: #ff8888; }
+
+        /* Simulação das Telas Mobile */
+        .device-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .mobile-screen {
+            background: #fff;
+            color: #333;
+            border-radius: 14px;
+            border: 4px solid #2e2e34;
+            height: 440px;
+            overflow-y: auto;
+            font-size: 10px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background-color: #f8fafc;
+        }
+
+        .screen-indicator {
+            background: #2e2e34;
+            color: #fff;
+            padding: 4px;
+            text-align: center;
+            font-size: 9px;
+            font-weight: bold;
+        }
+
+        /* Elementos Internos do Site Simulado */
+        .section-hero { padding: 15px 10px; background: #e2e8f0; transition: background 0.2s; }
+        .section-features { padding: 12px 10px; background: #ffffff; }
+        .section-pricing { padding: 12px 10px; background: #f1f5f9; }
+        .section-footer { padding: 12px 10px; background: #0f172a; color: #fff; margin-top: auto; text-align: center; font-size: 8px; }
+
+        .comp-title { font-size: 12px; margin-bottom: 4px; color: #1e1b4b; transition: color 0.2s; }
+        .comp-text { font-size: 9px; color: #64748b; margin-bottom: 8px; line-height: 1.2; }
+        
+        .comp-btn {
+            display: block;
+            width: 100%;
+            padding: 6px 0;
+            background: #4F46E5; 
+            color: #fff;
+            font-weight: bold;
+            font-size: 9px;
+            border-radius: 4px;
+            text-align: center;
+            border: none;
+        }
+
+        .feature-box, .price-card {
+            border: 1px solid #e2e8f0;
+            padding: 6px;
+            margin-top: 4px;
+            border-radius: 4px;
+            background: #fff;
+            font-size: 8px;
+            color: #475569;
+        }
+
+        /* Comportamento dinâmico via tokens globais */
+        .track-tokens .mobile-screen { font-family: var(--font); }
+        .track-tokens .section-hero { background-color: var(--secondary); }
+        .track-tokens .section-hero .comp-text { color: #e2e8f0; }
+        .track-tokens .comp-title { color: var(--primary); }
+        .track-tokens .comp-btn { 
+            background: var(--primary); 
+            border-radius: var(--radius);
+        }
+
+        /* Feedback visual de alteração na esteira local/manual */
+        .processing-node {
+            outline: 2px solid #ffaa00 !important;
+            box-shadow: 0 0 8px #ffaa00;
+        }
+    </style>
+</head>
+<body data-theme="theme-core">
+
+    <div class="dashboard-controls">
+        <div class="control-group">
+            <label>Próxima Identidade Visual:</label>
+            <select id="brandSelector">
+                <option value="theme-cantinela">Cantinela</option>
+                <option value="theme-multiletras">Multiletras</option>
+                <option value="theme-orbita">Editora Órbita (Roxo/Laranja)</option>
+            </select>
+        </div>
+        <button id="deployBtn" onclick="runSimulation()">⚡ Simular Deploy Global</button>
+    </div>
+
+    <div class="comparison-container">
+        
+        <div class="track-column track-manual">
+            <div class="track-header">
+                <h2>1. Configuração Manual (Tokens Isolados por Projeto)</h2>
+                <p>Mesmo usando variáveis locais, é preciso abrir painel por painel em cada site...</p>
+            </div>
+            
+            <div class="device-grid" id="gridManual"></div>
+        </div>
+
+        <div class="track-column">
+            <div class="track-header">
+                <h2>2. Centralização em Cascata (Tokens Globais)</h2>
+                <p>Todos os projetos assinam o mesmo ecossistema. Atualização única e imediata...</p>
+            </div>
+            
+            <div class="device-grid track-tokens" id="gridTokens" data-theme="theme-core"></div>
+        </div>
+
+    </div>
+
+    <script>
+        const screensData = [
+            { name: "Site 1 (Landing Page)", title: "Conectando Ideias", btn: "Acessar Agora" },
+            { name: "Site 2 (Loja / Bricks)", title: "Nossos Livros", btn: "Comprar" },
+            { name: "Site 3 (Checkout)", title: "Finalizar Pedido", btn: "Pagar" },
+            { name: "Site 4 (Suporte / FAQ)", title: "Central de Ajuda", btn: "Abrir Ticket" }
+        ];
+
+        const rawStyles = {
+            'theme-cantinela': { bg: '#FFBE0B', color: '#ff6b6b', radius: '30px', font: 'cursive' },
+            'theme-multiletras': { bg: '#0F172A', color: '#0284C7', radius: '0px', font: 'monospace' },
+            'theme-orbita': { bg: '#9D4EDD', color: '#FF6A00', radius: '12px', font: 'sans-serif' }
+        };
+
+        function buildScreens(containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            screensData.forEach((screen, index) => {
+                container.innerHTML += `
+                    <div class="mobile-screen" id="${containerId}-screen-${index}">
+                        <div class="screen-indicator">${screen.name}</div>
+                        
+                        <div class="section-hero">
+                            <h3 class="comp-title">${screen.title}</h3>
+                            <p class="comp-text">Explorando novos horizontes e criando experiências.</p>
+                            <button class="comp-btn">${screen.btn}</button>
+                        </div>
+
+                        <div class="section-features">
+                            <div class="feature-box">⭐ Seção Componente A</div>
+                            <div class="feature-box">⚡ Seção Componente B</div>
+                        </div>
+
+                        <div class="section-pricing">
+                            <div class="price-card">💳 Tabela de Preço</div>
+                        </div>
+
+                        <div class="section-footer">Rodapé</div>
+                    </div>
+                `;
+            });
+        }
+
+        buildScreens('gridManual');
+        buildScreens('gridTokens');
+
+        async function runSimulation() {
+            const targetTheme = document.getElementById('brandSelector').value;
+            const deployBtn = document.getElementById('deployBtn');
+            deployBtn.disabled = true;
+
+            // --- LADO DOS TOKENS GLOBAIS (Instantâneo) ---
+            const tokenGrid = document.getElementById('gridTokens');
+            tokenGrid.setAttribute('data-theme', targetTheme);
+
+            // --- LADO DOS TOKENS ISOLADOS (Simula abrir site por site no construtor visual) ---
+            const styles = rawStyles[targetTheme];
+            
+            for (let s = 0; s < screensData.length; s++) {
+                const screenEl = document.getElementById(`gridManual-screen-${s}`);
+                
+                screenEl.style.fontFamily = styles.font;
+
+                const heroSection = screenEl.querySelector('.section-hero');
+                const title = screenEl.querySelector('.comp-title');
+                const button = screenEl.querySelector('.comp-btn');
+                const text = screenEl.querySelector('.comp-text');
+
+                // Altera a cor do outline para laranja/amarelo (sinalizando configuração de painel)
+                heroSection.classList.add('processing-node');
+                await delay(500); // Tempo do clique/ajuste no painel do Bricks/Elementor
+                
+                heroSection.style.backgroundColor = styles.bg;
+                title.style.color = styles.color;
+                button.style.backgroundColor = styles.color;
+                button.style.borderRadius = styles.radius;
+                
+                if (targetTheme === 'theme-orbita' || targetTheme === 'theme-multiletras') {
+                    text.style.color = '#e2e8f0';
+                } else {
+                    text.style.color = '#64748b';
+                }
+                
+                heroSection.classList.remove('processing-node');
+            }
+
+            deployBtn.disabled = false;
+        }
+
+        function delay(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+    </script>
+</body>
+</html>
