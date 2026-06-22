@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero Session - Multi-Brand Tokens</title>
+    <style>
+        /* ==========================================
+           1. DEFINIÇÃO DOS DESIGN TOKENS (TEMAS)
+           ========================================== */
+
+        /* --- TOKEN CORE (Padrão/Neutro) --- */
+        :root, [data-theme="token-core"] {
+            --brand-name: "TOKEN CORE";
+            --color-primary: #4F46E5;       /* Indigo */
+            --color-secondary: #1E1B4B;     /* Indigo Escuro */
+            --color-bg: #F8FAFC;            /* Slate Clean */
+            --color-text: #334155;
+            --color-text-light: #64748B;
+            --font-family: 'Inter', system-ui, sans-serif;
+            --radius-button: 8px;
+            --radius-card: 16px;
+            --border-style: 1px solid #E2E8F0;
+        }
+
+        /* --- MARCA: CANTINELA --- */
+        [data-theme="cantinela"] {
+            --brand-name: "Cantinela";
+            --color-primary: #FF6B6B;       /* Coral divertido */
+            --color-secondary: #FFBE0B;     /* Amarelo vivo */
+            --color-bg: #FFFDF9;            /* Off-white quente */
+            --color-text: #2B2D42;
+            --color-text-light: #8D99AE;
+            --font-family: 'Comic Sans MS', 'Fredoka One', cursive, sans-serif;
+            --radius-button: 50px;          /* Super arredondado/pílula */
+            --radius-card: 32px;
+            --border-style: 3px dashed #FF6B6B;
+        }
+
+        /* --- MARCA: MULTILETRAS --- */
+        [data-theme="multiletras"] {
+            --brand-name: "Multiletras";
+            --color-primary: #0284C7;       /* Azul corporativo */
+            --color-secondary: #0F172A;     /* Dark Slate */
+            --color-bg: #F1F5F9;
+            --color-text: #1E293B;
+            --color-text-light: #475569;
+            --font-family: 'Courier New', Courier, monospace; /* Tipografia "letras" */
+            --radius-button: 0px;           /* Brutalismo/Reto */
+            --radius-card: 0px;
+            --border-style: 2px solid #0284C7;
+        }
+
+/* --- MARCA: EDITORA ÓRBITA (Atualizado: Roxo & Laranja) --- */
+        [data-theme="editora-orbita"] {
+            --brand-name: "Editora Órbita";
+            --color-primary: #FF6A00;       /* Laranja Neon / Astro */
+            --color-secondary: #9D4EDD;     /* Roxo Cósmico Vibrante */
+            --color-bg: #1d0868;            /* Fundo roxo bem escuro (Espaço) */
+            --color-text: #F3EAFB;          /* Texto claro levemente lilás */
+            --color-text-light: #A292B5;    /* Subtítulos em tom de nebulosa */
+            --font-family: 'Segoe UI', Roboto, sans-serif;
+            --radius-button: 12px;
+            --radius-card: 24px;
+            --border-style: 2px solid #FF6A00; /* Borda laranja no botão */
+        }
+
+        /* ==========================================
+           2. ESTILIZAÇÃO DO LAYOUT (ESTRUTURA)
+           ========================================== */
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: all 0.3s ease; /* Transição suave ao mudar o token */
+        }
+
+        body {
+            font-family: system-ui, sans-serif;
+            background-color: #111;
+            color: #fff;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Container do Seletor (Fora da Tela/Hero) */
+        .controls-container {
+            background: #222;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #333;
+        }
+
+        .controls-container label {
+            font-weight: bold;
+            color: #aaa;
+        }
+
+        .brand-select {
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: 1px solid #444;
+            background-color: #333;
+            color: white;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .brand-select:focus {
+            border-color: #6366F1;
+        }
+
+        /* Canvas da Hero Session */
+        .hero-canvas {
+            width: 100%;
+            max-width: 900px;
+            background-color: var(--color-bg);
+            border-radius: var(--radius-card);
+            padding: 60px 40px;
+            font-family: var(--font-family);
+            color: var(--color-text);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Componentes internos da Hero utilizando as variáveis */
+        .hero-tag {
+            display: inline-block;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: 42px;
+            line-height: 1.2;
+            color: var(--color-secondary);
+            margin-bottom: 20px;
+            max-width: 600px;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--color-text-light);
+            margin-bottom: 40px;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        .hero-cta-button {
+            display: inline-block;
+            background-color: var(--color-primary);
+            color: #ffffff;
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: var(--radius-button);
+            border: var(--border-style);
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .hero-cta-button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* Badge mostrando o Token ativo no canto */
+        .token-indicator {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 11px;
+            background: rgba(0,0,0,0.05);
+            padding: 6px 12px;
+            border-radius: 20px;
+            color: var(--color-text-light);
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        [data-theme="editora-orbita"] .token-indicator {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="controls-container">
+        <label for="brandSwitcher">Selecione a Marca / Design Token:</label>
+        <select id="brandSwitcher" class="brand-select" onchange="changeTheme(this.value)">
+            <option value="token-core">TOKEN CORE (Padrão)</option>
+            <option value="cantinela">Cantinela</option>
+            <option value="multiletras">Multiletras</option>
+            <option value="editora-orbita">Editora Órbita</option>
+        </select>
+    </div>
+
+    <section id="heroSession" class="hero-canvas" data-theme="token-core">
+        
+        <div class="token-indicator">
+            Contexto: <strong><span id="tokenName">TOKEN CORE</span></strong>
+        </div>
+
+        <span class="hero-tag">Nova Coleção 2026</span>
+        <h1 class="hero-title">Conectando ideias ao redor do universo.</h1>
+        <p class="hero-subtitle">
+            Explore novos horizontes com soluções customizadas para o seu dia a dia. Simples, eficiente e totalmente moldado ao seu estilo.
+        </p>
+        <a href="#" class="hero-cta-button">Começar Agora</a>
+
+    </section>
+
+    <script>
+        function changeTheme(themeName) {
+            const hero = document.getElementById('heroSession');
+            const tokenNameDisplay = document.getElementById('tokenName');
+            
+            // Altera o atributo 'data-theme' no container do Hero
+            hero.setAttribute('data-theme', themeName);
+            
+            // Apenas atualiza o texto descritivo do badge interno
+            const textMap = {
+                'token-core': 'TOKEN CORE',
+                'cantinela': 'Cantinela',
+                'multiletras': 'Multiletras',
+                'editora-orbita': 'Editora Órbita'
+            };
+            tokenNameDisplay.innerText = textMap[themeName];
+        }
+    </script>
+
+</body>
+</html>
