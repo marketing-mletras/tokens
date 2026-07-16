@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PNLD 2028: Matriz de Validação Multi-Editora</title>
+<style>
+    :root {
+        --color-dark: #0F172A;       /* Slate Escuro */
+        --color-light: #F8FAFC;      /* Slate Claro */
+
+        --radius-md: 16px;
+        --radius-sm: 8px;
+    }
+
+    /* TOKENS DE CORES POR EDITORA + TOKEN-MESTRE INDIVIDUAL DE LOGO */
+    /* Cada editora carrega seu próprio conjunto de --logo-* (isolado, não herda de fora) */
+    .brand-aurora {
+        --pub-name: "Editora Aurora";
+        --pub-primary: #EA580C;     /* Laranja */
+        --pub-secondary: #F59E0B;   /* Amarelo */
+        --pub-text: #431407;
+        --pub-bg: #FFF7ED;
+
+        /* TOKEN-MESTRE — Aurora (controlado apenas pelo painel da própria seção) */
+        --logo-safe-area: 13px;
+        --logo-brand-color: #4F46E5;
+        --logo-bg-color: #ffffff;
+        --logo-text-color: #0F172A;
+    }
+
+    .brand-aurora.emergency-active {
+        --logo-brand-color: #E11D48; /* Vermelho Alerta */
+        --logo-bg-color: #FFE4E6;    /* Rosa suave de fundo */
+        --logo-text-color: #9F1239;  /* Texto Vinho */
+    }
+
+    .brand-horizonte {
+        --pub-name: "Editora Horizonte";
+        --pub-primary: #0D9488;     /* Teal */
+        --pub-secondary: #10B981;   /* Verde */
+        --pub-text: #042F2E;
+        --pub-bg: #F0FDF4;
+
+        /* TOKEN-MESTRE — Horizonte (controlado apenas pelo painel da própria seção) */
+        --logo-safe-area: 13px;
+        --logo-brand-color: #4F46E5;
+        --logo-bg-color: #ffffff;
+        --logo-text-color: #0F172A;
+    }
+
+    .brand-horizonte.emergency-active {
+        --logo-brand-color: #E11D48;
+        --logo-bg-color: #FFE4E6;
+        --logo-text-color: #9F1239;
+    }
+
+    .brand-cosmos {
+        --pub-name: "Editora Cosmos";
+        --pub-primary: #7C3AED;     /* Violeta */
+        --pub-secondary: #EC4899;   /* Pink */
+        --pub-text: #2E1065;
+        --pub-bg: #FAF5FF;
+
+        /* TOKEN-MESTRE — Cosmos (controlado apenas pelo painel da própria seção) */
+        --logo-safe-area: 13px;
+        --logo-brand-color: #4F46E5;
+        --logo-bg-color: #ffffff;
+        --logo-text-color: #0F172A;
+    }
+
+    .brand-cosmos.emergency-active {
+        --logo-brand-color: #E11D48;
+        --logo-bg-color: #FFE4E6;
+        --logo-text-color: #9F1239;
+    }
+
+    body {
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        background-color: #f1f5f9;
+        color: #334155;
+        margin: 0;
+        padding: 40px 20px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .container {
+        background: #ffffff;
+        border-radius: var(--radius-md);
+        padding: 40px;
+        box-shadow: 0 10px 40px rgba(15, 23, 42, 0.06);
+        max-width: 1300px;
+        width: 100%;
+    }
+
+    header {
+        text-align: center;
+        margin-bottom: 30px;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 20px;
+    }
+
+    h1 {
+        color: var(--color-dark);
+        margin: 0 0 10px 0;
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+        color: #64748b;
+        margin: 0;
+        font-size: 1.1em;
+    }
+
+    .global-note {
+        background: #FFFBEB;
+        border: 1px solid #FDE68A;
+        color: #92400E;
+        font-size: 13px;
+        line-height: 1.5;
+        padding: 14px 18px;
+        border-radius: var(--radius-sm);
+        margin-bottom: 40px;
+    }
+
+    /* ================= PAINEL DE CONTROLE DE TOKENS (ESTILO RASCUNHO) — 1 POR EDITORA ================= */
+    .rascunho-panel {
+        background: #cccccc; /* Fundo cinza do rascunho */
+        border-radius: var(--radius-md);
+        padding: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 25px;
+        position: relative;
+    }
+
+    /* Esquerda: Token Matriz */
+    .matriz-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        z-index: 2;
+    }
+
+    .matriz-title {
+        font-size: 26px;
+        font-weight: bold;
+        color: #1a1a1a;
+    }
+
+    .token-matriz-box {
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 4px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Fio Verde de Conexão Física */
+    .fio-verde {
+        flex: 1;
+        height: 8px;
+        background: #00FF00; /* Verde neon */
+        box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        z-index: 1;
+        margin: 0 -2px;
+    }
+
+    /* Direita: Controles */
+    .controles-container {
+        display: flex;
+        gap: 20px;
+        background: #E9ECEF;
+        padding: 20px;
+        border-radius: 6px;
+        z-index: 2;
+        max-width: 800px;
+        width: 100%;
+    }
+
+    .card-controle {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 20px;
+        flex: 1;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .card-title {
+        font-size: 13px;
+        font-weight: 800;
+        color: #0F172A;
+        margin-top: 0;
+        margin-bottom: 10px;
+    }
+
+    .card-desc {
+        font-size: 12px;
+        color: #64748B;
+        line-height: 1.4;
+        margin-top: 0;
+        margin-bottom: 20px;
+    }
+
+    /* Slider de Ajuste */
+    .range-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .range-wrapper input[type="range"] {
+        flex: 1;
+        height: 6px;
+        border-radius: 3px;
+        background: #cbd5e1;
+        outline: none;
+        cursor: pointer;
+    }
+
+    .valor-badge {
+        background: #0084D0;
+        color: white;
+        font-size: 13px;
+        font-weight: bold;
+        padding: 5px 12px;
+        border-radius: 6px;
+        min-width: 40px;
+        text-align: center;
+    }
+
+    /* Botão de Alerta */
+    .btn-alerta {
+        background: #E11D48;
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 6px;
+        font-weight: bold;
+        font-size: 12px;
+        cursor: pointer;
+        width: 100%;
+        transition: background 0.2s;
+    }
+
+    .btn-alerta:hover {
+        background: #BE123C;
+    }
+
+    .btn-alerta.active {
+        background: #4F46E5;
+    }
+
+
+    /* ================= PEÇA DE LOGO E SAFE AREA (APLICADOS NOS DOIS LADOS) ================= */
+    .logo-with-safe-area {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+    }
+
+    .safe-area-border {
+        border: 2px dashed #EF4444;
+        background-color: rgba(239, 68, 68, 0.08);
+        padding: var(--logo-safe-area); /* Forçado globalmente pelo Token Matriz */
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        transition: padding 0.1s ease;
+    }
+
+    .safe-area-border::after {
+        content: 'safe area';
+        position: absolute;
+        bottom: -8px;
+        right: 6px;
+        background: #EF4444;
+        color: white;
+        font-size: 7px;
+        font-family: monospace;
+        padding: 1px 4px;
+        border-radius: 3px;
+        font-weight: bold;
+        text-transform: uppercase;
+        z-index: 10;
+    }
+
+    .logo-real {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--logo-bg-color);
+        padding: 8px 14px;
+        border-radius: 6px;
+        box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+        z-index: 2;
+        border: 1px solid #E2E8F0;
+        transition: all 0.3s ease;
+    }
+
+    .logo-mark {
+        width: 14px;
+        height: 14px;
+        background: var(--logo-brand-color); /* Dinâmico */
+        border-radius: 4px;
+        transform: rotate(45deg);
+        transition: background-color 0.3s ease;
+    }
+
+    .logo-text {
+        font-weight: 900;
+        font-size: 13px;
+        color: var(--logo-text-color); /* Dinâmico */
+        letter-spacing: -0.5px;
+        white-space: nowrap;
+        transition: color 0.3s ease;
+    }
+
+
+    /* ================= SEÇÕES DE EDITORAS (MATRIZ 3x3) ================= */
+    .editora-section {
+        border-top: 3px solid #E2E8F0;
+        padding-top: 30px;
+        margin-bottom: 50px;
+    }
+
+    .editora-section-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .editora-section-title h2 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 800;
+    }
+
+    .palette-stripe {
+        display: flex;
+        gap: 6px;
+        background: #F8FAFC;
+        padding: 6px 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid #E2E8F0;
+    }
+
+    .color-pill {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        font-family: monospace;
+        font-weight: bold;
+    }
+
+    .color-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 1px solid rgba(0,0,0,0.1);
+    }
+
+    /* GRID DE CANAIS */
+    .row-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .column-card {
+        background: var(--pub-bg);
+        border: 2px solid var(--pub-primary);
+        border-radius: var(--radius-md);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+
+    .column-card-title {
+        font-size: 15px;
+        font-weight: bold;
+        color: var(--pub-text);
+        margin-bottom: 15px;
+        border-bottom: 1px dashed var(--pub-primary);
+        padding-bottom: 10px;
+    }
+
+    .visual-demo {
+        background: #ffffff;
+        border-radius: var(--radius-sm);
+        padding: 15px;
+        min-height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px dashed rgba(0,0,0,0.15);
+        margin-bottom: 15px;
+        overflow: hidden;
+    }
+
+    .column-card-desc {
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--pub-text);
+        opacity: 0.85;
+        margin: 0;
+    }
+
+
+    /* DIAGRAMAÇÕES DOS MOCKUPS DOS CANAIS */
+
+    /* 1. BANNER CAMPANHA */
+    .banner-mockup {
+        width: 100%;
+        height: 180px;
+        border-radius: 6px;
+        padding: 12px;
+        box-sizing: border-box;
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+    }
+
+    .brand-aurora .banner-mockup {
+        background: linear-gradient(135deg, var(--pub-primary) 60%, var(--pub-secondary) 60%);
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .brand-horizonte .banner-mockup {
+        background: radial-gradient(circle, var(--pub-secondary) 0%, var(--pub-primary) 100%);
+        flex-direction: row;
+        align-items: center;
+    }
+    .brand-cosmos .banner-mockup {
+        background: var(--pub-primary);
+        flex-direction: column-reverse;
+        align-items: flex-end;
+    }
+
+    .banner-tag {
+        color: white;
+        font-size: 10px;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        background: rgba(0,0,0,0.25);
+        padding: 4px 8px;
+        border-radius: 4px;
+    }
+
+
+    /* 2. PORTAL WEB (SITE) */
+    .site-mockup {
+        width: 100%;
+        height: 180px;
+        border-radius: 6px;
+        border: 1px solid rgba(0,0,0,0.1);
+        background: white;
+        display: flex;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+
+    .brand-aurora .site-mockup {
+        flex-direction: column;
+    }
+    .brand-aurora .site-header {
+        background: var(--pub-primary);
+        padding: 8px 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .brand-aurora .site-body {
+        padding: 12px;
+        background: var(--pub-bg);
+        flex: 1;
+    }
+
+    .brand-horizonte .site-mockup {
+        flex-direction: row;
+    }
+    .brand-horizonte .site-sidebar {
+        background: var(--pub-primary);
+        width: 75px;
+        padding: 10px 6px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .brand-horizonte .site-body {
+        padding: 12px;
+        background: var(--pub-bg);
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .brand-cosmos .site-mockup {
+        flex-direction: row;
+    }
+    .brand-cosmos .site-left {
+        width: 50%;
+        background: var(--pub-bg);
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .brand-cosmos .site-right {
+        width: 50%;
+        background: var(--pub-primary);
+        padding: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+
+    /* 3. PEÇA SOCIAL MEDIA */
+    .social-mockup {
+        width: 160px;
+        height: 180px;
+        border-radius: 8px;
+        padding: 12px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .brand-aurora .social-mockup {
+        background: #ffffff;
+        border-top: 5px solid var(--pub-primary);
+        align-items: center;
+    }
+    .brand-aurora .social-title {
+        font-family: 'Segoe UI', sans-serif;
+        color: var(--pub-text);
+        text-align: center;
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .brand-horizonte .social-mockup {
+        background: linear-gradient(135deg, var(--pub-primary), var(--pub-secondary));
+        align-items: flex-start;
+    }
+    .brand-horizonte .social-title {
+        color: white;
+        font-size: 11px;
+        font-weight: 800;
+        line-height: 1.2;
+    }
+
+    .brand-cosmos .social-mockup {
+        background: var(--pub-text);
+        background-image: radial-gradient(at 0% 0%, var(--pub-secondary) 0px, transparent 50%),
+                          radial-gradient(at 100% 100%, var(--pub-primary) 0px, transparent 50%);
+        align-items: flex-end;
+    }
+    .brand-cosmos .social-title {
+        color: white;
+        font-size: 8px;
+        font-weight: bold;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 4px 8px;
+        border-radius: 4px;
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    @media (max-width: 1100px) {
+        .rascunho-panel { flex-direction: column; gap: 30px; }
+        .fio-verde { width: 8px; height: 40px; margin: -10px 0; }
+        .controles-container { flex-direction: column; }
+        .row-grid { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Matriz de Homologação: PNLD 2028</h1>
+        <div class="subtitle">Validação de Tokens de Design Ativos Cruzando 3 Editoras e 3 Canais Digitais</div>
+    </header>
+
+    <div class="global-note">
+        ⚠️ Cada editora abaixo possui o seu próprio <strong>Token-Mestre</strong> individual. Os ajustes de margem e a paleta de emergência de uma editora <strong>não afetam</strong> as demais.
+    </div>
+
+    <!-- ================= SEÇÃO 1: EDITORA AURORA ================= -->
+    <section class="editora-section brand-aurora">
+        <div class="editora-section-title">
+            <h2 style="color: var(--pub-primary);">🌅 1. Editora Órbita EM</h2>
+            <div class="palette-stripe">
+                <div class="color-pill" style="color: var(--pub-primary);"><div class="color-dot" style="background: var(--pub-primary);"></div> #EA580C</div>
+                <div class="color-pill" style="color: var(--pub-secondary);"><div class="color-dot" style="background: var(--pub-secondary);"></div> #F59E0B</div>
+                <div class="color-pill" style="color: var(--pub-text);"><div class="color-dot" style="background: var(--pub-bg);"></div> #FFF7ED</div>
+            </div>
+        </div>
+
+        <!-- ===== TOKEN-MESTRE INDIVIDUAL — AURORA ===== -->
+        <div class="rascunho-panel" data-editora="aurora">
+            <div class="matriz-container">
+                <span class="matriz-title">Token-mestre — Editora Órbita | PNLD 28 EM</span>
+                <div class="token-matriz-box">
+                    <div class="logo-with-safe-area">
+                        <div class="safe-area-border">
+                            <div class="logo-real">
+                                <div class="logo-mark"></div>
+                                <span class="logo-text">PNLD 2028</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fio-verde"></div>
+
+            <div class="controles-container">
+                <div class="card-controle">
+                    <h3 class="card-title">✏️ ENTRADA 1: AJUSTE DE MARGEM</h3>
+                    <p class="card-desc">Mova o controle deslizante para alterar a margem técnica da marca somente nesta editora.</p>
+                    <div class="range-wrapper">
+                        <input type="range" class="js-safe-area-slider" min="6" max="36" value="13">
+                        <span class="valor-badge js-slider-val">13px</span>
+                    </div>
+                </div>
+
+                <div class="card-controle">
+                    <h3 class="card-title">🚨 ENTRADA 2: MUDANÇA DE CAMPANHA</h3>
+                    <p class="card-desc">Aplica a paleta de alerta oficial apenas na Editora Aurora.</p>
+                    <button class="btn-alerta js-emergency-btn">🚨 Aplicar Paleta de Alerta Oficial</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row-grid">
+            <!-- 1.1 Banner Aurora -->
+            <div class="column-card">
+                <div class="column-card-title">📢 Banner Campanha</div>
+                <div class="visual-demo">
+                    <div class="banner-mockup">
+                        <span class="banner-tag">Inscrições</span>
+                        <div class="logo-with-safe-area">
+                            <div class="safe-area-border">
+                                <div class="logo-real">
+                                    <div class="logo-mark"></div>
+                                    <span class="logo-text">PNLD 2028</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="column-card-desc">
+                    Layout diagonal assimétrico. A safe area protege o logo no canto inferior esquerdo para não encostar na divisa de cor nem na lona física do PDV.
+                </p>
+            </div>
+
+            <!-- 1.2 Site Aurora -->
+            <div class="column-card">
+                <div class="column-card-title">💻 Portal Web</div>
+                <div class="visual-demo">
+                    <div class="site-mockup">
+                        <div class="site-header">
+                            <div class="logo-with-safe-area">
+                                <div class="safe-area-border">
+                                    <div class="logo-real" style="padding: 5px 10px;">
+                                        <div class="logo-mark"></div>
+                                        <span class="logo-text" style="font-size: 11px;">PNLD 2028</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <span style="color: white; font-size: 10px; font-weight: bold;">Menu ☰</span>
+                        </div>
+                        <div class="site-body">
+                            <div style="width: 100%; height: 8px; background: rgba(0,0,0,0.06); border-radius: 4px; margin-bottom: 6px;"></div>
+                            <div style="width: 60%; height: 8px; background: rgba(0,0,0,0.06); border-radius: 4px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <p class="column-card-desc">
+                    Diagramação clássica de topo rígido. O cabeçalho expande verticalmente guiado pelas dimensões do Token, gerando respiro perfeito contra os links do menu.
+                </p>
+            </div>
+
+            <!-- 1.3 Social Aurora -->
+            <div class="column-card">
+                <div class="column-card-title">📱 Peça Social Media</div>
+                <div class="visual-demo">
+                    <div class="social-mockup">
+                        <div class="social-title">Novidades<br>Pedagógicas</div>
+                        <div class="logo-with-safe-area">
+                            <div class="safe-area-border">
+                                <div class="logo-real">
+                                    <div class="logo-mark"></div>
+                                    <span class="logo-text">PNLD 2028</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="column-card-desc">
+                    Feed minimalista e estruturado. O respiro técnico do token garante o foco no título do post de forma harmônica e sem poluição visual.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= SEÇÃO 2: EDITORA HORIZONTE ================= -->
+    <section class="editora-section brand-horizonte">
+        <div class="editora-section-title">
+            <h2 style="color: var(--pub-primary);">🌲 2. Viver Editora</h2>
+            <div class="palette-stripe">
+                <div class="color-pill" style="color: var(--pub-primary);"><div class="color-dot" style="background: var(--pub-primary);"></div> #0D9488</div>
+                <div class="color-pill" style="color: var(--pub-secondary);"><div class="color-dot" style="background: var(--pub-secondary);"></div> #10B981</div>
+                <div class="color-pill" style="color: var(--pub-text);"><div class="color-dot" style="background: var(--pub-bg);"></div> #F0FDF4</div>
+            </div>
+        </div>
+
+        <!-- ===== TOKEN-MESTRE INDIVIDUAL — HORIZONTE ===== -->
+        <div class="rascunho-panel" data-editora="horizonte">
+            <div class="matriz-container">
+                <span class="matriz-title">Token-mestre — Viver Editora | PNLD 28 SOCIOEMOCIONAL</span>
+                <div class="token-matriz-box">
+                    <div class="logo-with-safe-area">
+                        <div class="safe-area-border">
+                            <div class="logo-real">
+                                <div class="logo-mark"></div>
+                                <span class="logo-text">PNLD 2028</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fio-verde"></div>
+
+            <div class="controles-container">
+                <div class="card-controle">
+                    <h3 class="card-title">✏️ ENTRADA 1: AJUSTE DE MARGEM</h3>
+                    <p class="card-desc">Mova o controle deslizante para alterar a margem técnica da marca somente nesta editora.</p>
+                    <div class="range-wrapper">
+                        <input type="range" class="js-safe-area-slider" min="6" max="36" value="13">
+                        <span class="valor-badge js-slider-val">13px</span>
+                    </div>
+                </div>
+
+                <div class="card-controle">
+                    <h3 class="card-title">🚨 ENTRADA 2: MUDANÇA DE CAMPANHA</h3>
+                    <p class="card-desc">Aplica a paleta de alerta oficial apenas na Editora Horizonte.</p>
+                    <button class="btn-alerta js-emergency-btn">🚨 Aplicar Paleta de Alerta Oficial</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row-grid">
+            <!-- 2.1 Banner Horizonte -->
+            <div class="column-card">
+                <div class="column-card-title">📢 Banner Campanha</div>
+                <div class="visual-demo">
+                    <div class="banner-mockup">
+                        <span class="banner-tag" style="background: var(--pub-text);">Exclusivo</span>
+                        <div class="logo-with-safe-area">
+                            <div class="safe-area-border">
+                                <div class="logo-real">
+                                    <div class="logo-mark"></div>
+                                    <span class="logo-text">PNLD 2028</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="column-card-desc">
+                    Layout com gradiente concêntrico. O logo PNLD é alinhado no centro direito com a margem atuando como um "bujão" de segurança contra o texto da esquerda.
+                </p>
+            </div>
+
+            <!-- 2.2 Site Horizonte -->
+            <div class="column-card">
+                <div class="column-card-title">💻 Portal Web</div>
+                <div class="visual-demo">
+                    <div class="site-mockup">
+                        <div class="site-sidebar">
+                            <div class="logo-with-safe-area">
+                                <div class="safe-area-border">
+                                    <div class="logo-real" style="padding: 5px;">
+                                        <div class="logo-mark"></div>
+                                        <span class="logo-text" style="font-size: 9px;">PNLD</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="width: 100%; height: 10px;"></div>
+                        </div>
+                        <div class="site-body">
+                            <span style="font-size: 10px; font-weight: bold; color: var(--pub-primary);">Catálogo Online</span>
+                            <div style="width: 100%; height: 40px; background: rgba(0,0,0,0.04); border-radius: 4px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <p class="column-card-desc">
+                    Layout com menu lateral (Sidebar). A marca é comprimida no texto, mas mantém o token ativo para não colidir com o topo ou o rodapé da coluna.
+                </p>
+            </div>
+
+            <!-- 2.3 Social Horizonte -->
+            <div class="column-card">
+                <div class="column-card-title">📱 Peça Social Media</div>
+                <div class="visual-demo">
+                    <div class="social-mockup">
+                        <div class="logo-with-safe-area">
+                            <div class="safe-area-border">
+                                <div class="logo-real">
+                                    <div class="logo-mark"></div>
+                                    <span class="logo-text">PNLD 2028</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="social-title">Análise de Dados na Educação 📊</div>
+                    </div>
+                </div>
+                <p class="column-card-desc">
+                    Layout para Stories. O logo é fixado estrategicamente no topo, evitando que a interface do aplicativo (foto de perfil, caixa de comentários) o cubra.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= SEÇÃO 3: EDITORA COSMOS ================= -->
+    <section class="editora-section brand-cosmos">
+        <div class="editora-section-title">
+            <h2 style="color: var(--pub-primary);">🌌 3. Editora Órbita</h2>
+            <div class="palette-stripe">
+                <div class="color-pill" style="color: var(--pub-primary);"><div class="color-dot" style="background: var(--pub-primary);"></div> #7C3AED</div>
+                <div class="color-pill" style="color: var(--pub-secondary);"><div class="color-dot" style="background: var(--pub-secondary);"></div> #EC4899</div>
+                <div class="color-pill" style="color: var(--pub-text);"><div class="color-dot" style="background: var(--pub-bg);"></div> #FAF5FF</div>
+            </div>
+        </div>
+
+        <!-- ===== TOKEN-MESTRE INDIVIDUAL — COSMOS ===== -->
+        <div class="rascunho-panel" data-editora="cosmos">
+            <div class="matriz-container">
+                <span class="matriz-title">Token-mestre — Editora Órbita | EFAI</span>
+                <div class="token-matriz-box">
+                    <div class="logo-with-safe-area">
+                        <div class="safe-area-border">
+                            <div class="logo-real">
+                                <div class="logo-mark"></div>
+                                <span class="logo-text">PNLD 2028</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fio-verde"></div>
+
+            <div class="controles-container">
+                <div class="card-controle">
+                    <h3 class="card-title">✏️ ENTRADA 1: AJUSTE DE MARGEM</h3>
+                    <p class="card-desc">Mova o controle deslizante para alterar a margem técnica da marca somente nesta editora.</p>
+                    <div class="range-wrapper">
+                        <input type="range" class="js-safe-area-slider" min="6" max="36" value="13">
+                        <span class="valor-badge js-slider-val">13px</span>
+                    </div>
+                </div>
+
+                <div class="card-controle">
+                    <h3 class="card-title">🚨 ENTRADA 2: MUDANÇA DE CAMPANHA</h3>
+                    <p class="card-desc">Aplica a paleta de alerta oficial apenas na Editora Cosmos.</p>
+                    <button class="btn-alerta js-emergency-btn">🚨 Aplicar Paleta de Alerta Oficial</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row-grid">
+            <!-- 3.1 Banner Cosmos -->
+            <div class="column-card">
+                <div class="column-card-title">📢 Banner Campanha</div>
+                <div class="visual-demo">
+                    <div class="banner-mockup">
+                        <div class="logo-with-safe-area">
+                            <div class="safe-area-border">
+                                <div class="logo-real">
+                                    <div class="logo-mark"></div>
+                                    <span class="logo-text">PNLD 2028</span>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="banner-tag" style="background: var(--pub-secondary);">Novidades</span>
+                    </div>
+                </div>
+                <p class="column-card-desc">
+                    Composição com peso visual invertido. O logo flutua protegido no bloco superior esquerdo sobre a base de colunas sólidas.
+                </p>
+            </div>
+
+            <!-- 3.2 Site Cosmos -->
+            <div class="column-card">
+                <div class="column-card-title">💻 Portal Web</div>
+                <div class="visual-demo">
+                    <div class="site-mockup">
+                        <div class="site-left">
+                            <span style="font-size: 9px; font-weight: bold; color: var(--pub-primary); margin-bottom: 5px; display: block;">Bem-vindo</span>
+                            <div style="width: 100%; height: 25px; background: rgba(0,0,0,0.05); border-radius: 4px;"></div>
+                        </div>
+                        <div class="site-right">
+                            <div class="logo-with-safe-area">
+                                <div class="safe-area-border">
+                                    <div class="logo-real" style="padding: 5px 10px;">
+                                        <div class="logo-mark"></div>
+                                        <span class="logo-text" style="font-size: 11px;">PNLD 2028</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="column-card-desc">
+                    Layout Split-Screen (tela dividida ao meio). O logo ganha protagonismo no bloco direito, centralizado no espaço pela força do padding do token.
+                </p>
+            </div>
+
+            <!-- 3.3 Social Cosmos -->
+            <div class="column-card">
+                <div class="column-card-title">📱 Peça Social Media</div>
+                <div class="visual-demo">
+                    <div class="social-mockup">
+                        <div style="display: flex; justify-content: flex-start; width: 100%;">
+                            <div class="logo-with-safe-area">
+                                <div class="safe-area-border">
+                                    <div class="logo-real">
+                                        <div class="logo-mark"></div>
+                                        <span class="logo-text">PNLD 2028</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="social-title">Inovação e Artes Virtuais 🌐</div>
+                    </div>
+                </div>
+                <p class="column-card-desc">
+                    Estilo escuro com iluminação radial no fundo. O logo fica abrigado em caixa sólida com respiro técnico contra os gradientes agressivos do card.
+                </p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    // Cada painel .rascunho-panel vive DENTRO de uma <section class="editora-section brand-X">.
+    // Os tokens --logo-* são aplicados nessa section (escopo local), então cada editora
+    // fica isolada: mexer no token-mestre de uma não altera as outras.
+    document.querySelectorAll('.rascunho-panel[data-editora]').forEach((panel) => {
+        const section = panel.closest('.editora-section');
+        const slider = panel.querySelector('.js-safe-area-slider');
+        const sliderVal = panel.querySelector('.js-slider-val');
+        const emergencyBtn = panel.querySelector('.js-emergency-btn');
+
+        // ENTRADA 1: Ajuste de margem — escopado à section desta editora
+        slider.addEventListener('input', (e) => {
+            const val = e.target.value + 'px';
+            sliderVal.textContent = val;
+            section.style.setProperty('--logo-safe-area', val);
+        });
+
+        // ENTRADA 2: Paleta de emergência — escopada à section desta editora
+        emergencyBtn.addEventListener('click', () => {
+            const isEmergency = section.classList.toggle('emergency-active');
+
+            if (isEmergency) {
+                emergencyBtn.innerHTML = '🔄 Restaurar Paleta Padrão';
+                emergencyBtn.classList.add('active');
+            } else {
+                emergencyBtn.innerHTML = '🚨 Aplicar Paleta de Alerta Oficial';
+                emergencyBtn.classList.remove('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
