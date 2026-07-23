@@ -1,0 +1,378 @@
+{
+  "spacing": {
+    "0": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "0px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:24",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "2": {
+      "$type": "number",
+      "$value": 2,
+      "$description": "2px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:25",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "4": {
+      "$type": "number",
+      "$value": 4,
+      "$description": "4px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:26",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "6": {
+      "$type": "number",
+      "$value": 6,
+      "$description": "6px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:27",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "8": {
+      "$type": "number",
+      "$value": 8,
+      "$description": "8px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:28",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "12": {
+      "$type": "number",
+      "$value": 12,
+      "$description": "12px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:29",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "16": {
+      "$type": "number",
+      "$value": 16,
+      "$description": "16px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:30",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "20": {
+      "$type": "number",
+      "$value": 20,
+      "$description": "20px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:31",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "24": {
+      "$type": "number",
+      "$value": 24,
+      "$description": "24px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:32",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "32": {
+      "$type": "number",
+      "$value": 32,
+      "$description": "32px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:33",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "40": {
+      "$type": "number",
+      "$value": 40,
+      "$description": "40px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:34",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "48": {
+      "$type": "number",
+      "$value": 48,
+      "$description": "48px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:35",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "56": {
+      "$type": "number",
+      "$value": 56,
+      "$description": "56px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:36",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "64": {
+      "$type": "number",
+      "$value": 64,
+      "$description": "64px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:37",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "72": {
+      "$type": "number",
+      "$value": 72,
+      "$description": "72px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:38",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "80": {
+      "$type": "number",
+      "$value": 80,
+      "$description": "80px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:39",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "96": {
+      "$type": "number",
+      "$value": 96,
+      "$description": "96px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:40",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "112": {
+      "$type": "number",
+      "$value": 112,
+      "$description": "112px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:41",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "128": {
+      "$type": "number",
+      "$value": 128,
+      "$description": "128px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:42",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "160": {
+      "$type": "number",
+      "$value": 160,
+      "$description": "160px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:43",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "192": {
+      "$type": "number",
+      "$value": 192,
+      "$description": "192px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:44",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "224": {
+      "$type": "number",
+      "$value": 224,
+      "$description": "224px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:45",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "256": {
+      "$type": "number",
+      "$value": 256,
+      "$description": "256px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:46",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    },
+    "320": {
+      "$type": "number",
+      "$value": 320,
+      "$description": "320px",
+      "$extensions": {
+        "figma": {
+          "variableId": "VariableID:43056:47",
+          "collection": "VariableCollectionId:43056:23",
+          "scopes": [
+            "ALL_SCOPES"
+          ],
+          "codeSyntax": {}
+        }
+      }
+    }
+  },
+  "$extensions": {
+    "generator": {
+      "name": "Token to Code",
+      "version": "1.0.0"
+    },
+    "figma": {
+      "collection": {
+        "id": "VariableCollectionId:43056:23",
+        "name": "Spacing",
+        "defaultModeId": "43056:1"
+      },
+      "mode": "Default"
+    }
+  }
+}
