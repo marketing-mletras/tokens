@@ -1,0 +1,1552 @@
+{
+  "Display": {
+    "Large": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Ivy Mode",
+        "fontSize": {
+          "value": 72,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": -2,
+          "unit": "px"
+        },
+        "lineHeight": 5
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:2a0e5b94c90c333b19bd42f862428391ee8f1535,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    },
+    "Medium": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Ivy Mode",
+        "fontSize": {
+          "value": 60,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": -1.5,
+          "unit": "px"
+        },
+        "lineHeight": 4.25
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:c4659f3163d58e20601c374cc304047d05e7e5bc,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    },
+    "Small": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Ivy Mode",
+        "fontSize": {
+          "value": 48,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": -1,
+          "unit": "px"
+        },
+        "lineHeight": 3.5
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:2a806696421c1061f4f7238d7c8231dcf2295504,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    }
+  },
+  "Heading": {
+    "H1": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Ivy Mode",
+        "fontSize": {
+          "value": 40,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": -0.5,
+          "unit": "px"
+        },
+        "lineHeight": 3
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:e0e4c7d309d310283dbd869259f11f865e0a0ebc,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    },
+    "H2": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Ivy Mode",
+        "fontSize": {
+          "value": 32,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": -0.25,
+          "unit": "px"
+        },
+        "lineHeight": 2.5
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:2e50402520dca1e82af9fadc871d73d478a68dd4,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    },
+    "H3": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Ivy Mode",
+        "fontSize": {
+          "value": 28,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 2.25
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:59b6fc888c8275615370b66b01f5d7270dc191ce,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    },
+    "H4": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Ivy Mode",
+        "fontSize": {
+          "value": 24,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 2
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:a8791c13e00c7d8fddbb8c56eedb5ff5a96d801a,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    },
+    "H5": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Ivy Mode",
+        "fontSize": {
+          "value": 20,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.75
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:3b1e9f1d8b27cc3e1fa67a42d9046b59c6661278,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    },
+    "H6": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Ivy Mode",
+        "fontSize": {
+          "value": 18,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.625
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:ff5b09914fc32944039f4ff4595ef334d3b4d3e0,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    }
+  },
+  "Body": {
+    "Desktop": {
+      "Large": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Inter",
+          "fontSize": {
+            "value": 20,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 2
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:272636b20f4dcef95b759313694902fd778f10b1,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "Medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Inter",
+          "fontSize": {
+            "value": 18,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.75
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:6acc4675653e4a29be385b2ed009fe6cd6eebd4a,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "Base": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Inter",
+          "fontSize": {
+            "value": 16,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.625
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:e6104a8419c8eeb94aa33869294d8b5ca8e3ba58,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "Small": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Inter",
+          "fontSize": {
+            "value": 14,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.375
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:e051a4137e1fb53cd509fb08dabbe72300776da3,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "XSmall": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Inter",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0.2,
+            "unit": "px"
+          },
+          "lineHeight": 1.125
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:7c88246aa7789a34928b539bb38c92e12eabc147,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      }
+    },
+    "Mobile": {
+      "Large": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Inter",
+          "fontSize": {
+            "value": 18,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.75
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:14d7cd2b0defc653eccf5ea5116eceada7ce1539,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "Medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Inter",
+          "fontSize": {
+            "value": 16,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.625
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:869bc0103694fa831ed9da4e296c9a5bef5e70a6,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "Base": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Inter",
+          "fontSize": {
+            "value": 14,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.375
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:12ca772b9d200f24f94b741dfe8b9d0e77941808,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "Small": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Inter",
+          "fontSize": {
+            "value": 13,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0.1,
+            "unit": "px"
+          },
+          "lineHeight": 1.25
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:ec11131c80e2517091363ce8f7cb1aff9fe3a94b,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "XSmall": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Inter",
+          "fontSize": {
+            "value": 11,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0.2,
+            "unit": "px"
+          },
+          "lineHeight": 1
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:0efbb125cc0c27cdf4d1a1833eefa5abac302bc7,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      }
+    }
+  },
+  "Caption": {
+    "Desktop": {
+      "Large": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Milonga",
+          "fontSize": {
+            "value": 14,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0.3,
+            "unit": "px"
+          },
+          "lineHeight": 1.25
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:6d2359ee50e66e3e4444872b1cccaf6805080cd8,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "Medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Milonga",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0.3,
+            "unit": "px"
+          },
+          "lineHeight": 1.125
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:1d696ced6843fc59d4d7b37357e081a56bf49cc5,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "Small": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Milonga",
+          "fontSize": {
+            "value": 11,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0.4,
+            "unit": "px"
+          },
+          "lineHeight": 1
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:639002f261361e630172eb1629689141f5523bbb,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "XSmall": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Milonga",
+          "fontSize": {
+            "value": 10,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0.5,
+            "unit": "px"
+          },
+          "lineHeight": 0.875
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:0b9dabff86f8ab23d86accb7707a99bef8653209,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      }
+    },
+    "Mobile": {
+      "Large": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Milonga",
+          "fontSize": {
+            "value": 13,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0.3,
+            "unit": "px"
+          },
+          "lineHeight": 1.125
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:bf04d2e4f1e068c92b53f60a3f66223b6a7859d9,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "Medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Milonga",
+          "fontSize": {
+            "value": 11,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0.3,
+            "unit": "px"
+          },
+          "lineHeight": 1
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:a6793f9b24256da41dd7770c9ae042d46b0b7f04,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "Small": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Milonga",
+          "fontSize": {
+            "value": 10,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0.4,
+            "unit": "px"
+          },
+          "lineHeight": 0.875
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:0f8d724af47e85536db5262c810de7e23391acad,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "XSmall": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Milonga",
+          "fontSize": {
+            "value": 9,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0.5,
+            "unit": "px"
+          },
+          "lineHeight": 0.75
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:6cf8ee33df4be43d688f0e69ce405acb168072f1,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      }
+    }
+  },
+  "Label": {
+    "Desktop": {
+      "Large": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Milonga",
+          "fontSize": {
+            "value": 16,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0.5,
+            "unit": "px"
+          },
+          "lineHeight": 1.25
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:a61589986dff3e0bfadb5cab1aaba7f794301570,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "Medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Milonga",
+          "fontSize": {
+            "value": 14,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0.5,
+            "unit": "px"
+          },
+          "lineHeight": 1.125
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:283b4730fd30f3c5dd5757a6cd647bb80503677a,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "Small": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Milonga",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0.6,
+            "unit": "px"
+          },
+          "lineHeight": 1
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:7c217cbafa76ab5d96b73569aa699890a4dd3da4,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "XSmall": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Milonga",
+          "fontSize": {
+            "value": 10,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0.8,
+            "unit": "px"
+          },
+          "lineHeight": 0.875
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:7ada91bf67de5a0d37d1c5cdb4886979d289ea1f,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      }
+    },
+    "Mobile": {
+      "Large": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Milonga",
+          "fontSize": {
+            "value": 14,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0.5,
+            "unit": "px"
+          },
+          "lineHeight": 1.125
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:5257fb4cbe268c62ce71571d75da1e67863a265c,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "Medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Milonga",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0.5,
+            "unit": "px"
+          },
+          "lineHeight": 1
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:725f4c962e43290b42dd488cc69a49af515f369c,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "Small": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Milonga",
+          "fontSize": {
+            "value": 11,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0.6,
+            "unit": "px"
+          },
+          "lineHeight": 0.875
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:4095ccdf795a53ef64911b0832589a6b814219a7,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "XSmall": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Milonga",
+          "fontSize": {
+            "value": 9,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0.8,
+            "unit": "px"
+          },
+          "lineHeight": 0.75
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:46420da7a0c2d3e2e625fe76c9b567eacba51f42,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      }
+    }
+  },
+  "Overline": {
+    "Desktop": {
+      "Large": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Milonga",
+          "fontSize": {
+            "value": 14,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 1.5,
+            "unit": "px"
+          },
+          "lineHeight": 1.125
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:ccd770f75499b3aa09c7c0c36df88a36c1ce6cc9,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "Medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Milonga",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 1.5,
+            "unit": "px"
+          },
+          "lineHeight": 1
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:f9a3c85595259f64bb23d00c3867310fc18df203,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "Small": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Milonga",
+          "fontSize": {
+            "value": 10,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 2,
+            "unit": "px"
+          },
+          "lineHeight": 0.875
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:22a47171dc78eaae257d4758f88597a9e607ba3f,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      }
+    },
+    "Mobile": {
+      "Large": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Milonga",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 1.5,
+            "unit": "px"
+          },
+          "lineHeight": 1
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:e20e41abdd22c109824960ea5c27d7365791cae6,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "Medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Milonga",
+          "fontSize": {
+            "value": 11,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 1.5,
+            "unit": "px"
+          },
+          "lineHeight": 0.875
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:e4f719633713a517b617b488ab10d13618396bea,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      },
+      "Small": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Milonga",
+          "fontSize": {
+            "value": 9,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 2,
+            "unit": "px"
+          },
+          "lineHeight": 0.75
+        },
+        "$extensions": {
+          "figma": {
+            "styleId": "S:fe3e9093f6c74e8c894550fff2332833c57ae252,",
+            "paragraphSpacing": 0,
+            "paragraphIndent": 0,
+            "textCase": "ORIGINAL",
+            "textDecoration": "NONE"
+          }
+        }
+      }
+    }
+  },
+  "Blockquote": {
+    "Desktop": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Milonga",
+        "fontSize": {
+          "value": 22,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 2.125
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:bc04961a06aa9b588cf4cfab202680b533b8bc29,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    },
+    "Mobile": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Milonga",
+        "fontSize": {
+          "value": 18,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.75
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:744b55e4314832c23e4082df9bded4f0d1e6c8b3,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    }
+  },
+  "Lead": {
+    "Desktop": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Milonga",
+        "fontSize": {
+          "value": 22,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": -0.2,
+          "unit": "px"
+        },
+        "lineHeight": 2.125
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:ee17bc438ee1566f5e12c4868cb307aef1d5c841,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    },
+    "Mobile": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Milonga",
+        "fontSize": {
+          "value": 18,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": -0.1,
+          "unit": "px"
+        },
+        "lineHeight": 1.75
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:70538e74bb60ad9608ecd8a80c50063ae02f895b,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    }
+  },
+  "Footnote": {
+    "Desktop": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Milonga",
+        "fontSize": {
+          "value": 11,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0.2,
+          "unit": "px"
+        },
+        "lineHeight": 1
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:10e277535b426d376ab46ea1f92ac12d68c73a46,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    },
+    "Mobile": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Milonga",
+        "fontSize": {
+          "value": 10,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0.3,
+          "unit": "px"
+        },
+        "lineHeight": 0.875
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:33d1dbb5afcf24dacd2953ceb4cd00414e5dfd45,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    }
+  },
+  "Button": {
+    "Large": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Milonga",
+        "fontSize": {
+          "value": 18,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0.3,
+          "unit": "px"
+        },
+        "lineHeight": 1.5
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:456ea46064fc0de474d5094ba642d3d0ed5a4cc3,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    },
+    "Medium": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Milonga",
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0.3,
+          "unit": "px"
+        },
+        "lineHeight": 1.25
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:37339914411507ec5050b9499c4a240bb9784542,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    },
+    "Small": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Milonga",
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0.4,
+          "unit": "px"
+        },
+        "lineHeight": 1.125
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:427e1dc5712405144a1195c0aa60de99478fee69,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    },
+    "XSmall": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Milonga",
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0.5,
+          "unit": "px"
+        },
+        "lineHeight": 1
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:d3322f42b40da6ca509b8de8b2dd9c706beb583e,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    }
+  },
+  "Input": {
+    "Large": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Milonga",
+        "fontSize": {
+          "value": 18,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.5
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:2af6387fea12ab504cfebcfe2069e49c86982363,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    },
+    "Medium": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Milonga",
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.375
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:224b35ee6ec7b7b144dbad359ab14041a2eac064,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    },
+    "Small": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Milonga",
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.25
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:7d67046cef47d7acc8338a1c6452fdb3452e12f7,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    }
+  },
+  "Nav": {
+    "Desktop": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Milonga",
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0.3,
+          "unit": "px"
+        },
+        "lineHeight": 1.25
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:afaadd4b9396aa5a489042d409c4622b7ca37bcb,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    },
+    "Mobile": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Milonga",
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0.3,
+          "unit": "px"
+        },
+        "lineHeight": 1.125
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:8a60c8f69581b7ba65dc04c52509b482e9140d40,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    }
+  },
+  "Badge": {
+    "Large": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Milonga",
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0.5,
+          "unit": "px"
+        },
+        "lineHeight": 1
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:1a2674440bf84960ec7d3e693c7ddb87c61b4c51,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    },
+    "Small": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Milonga",
+        "fontSize": {
+          "value": 10,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0.6,
+          "unit": "px"
+        },
+        "lineHeight": 0.75
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:88b78f1f90490aefd1732c368462292b3aff23bf,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    }
+  },
+  "Tooltip": {
+    "Default": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Milonga",
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0.2,
+          "unit": "px"
+        },
+        "lineHeight": 1
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:5fd2bcc914874414881605b1d891c92c26b9bc66,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    },
+    "Small": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Milonga",
+        "fontSize": {
+          "value": 11,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0.3,
+          "unit": "px"
+        },
+        "lineHeight": 0.875
+      },
+      "$extensions": {
+        "figma": {
+          "styleId": "S:370335bd57760e8b488323bb8120af7fc6273c27,",
+          "paragraphSpacing": 0,
+          "paragraphIndent": 0,
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    }
+  },
+  "$extensions": {
+    "generator": {
+      "name": "Token to Code",
+      "version": "1.0.0"
+    }
+  }
+}
